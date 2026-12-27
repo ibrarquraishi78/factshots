@@ -44,6 +44,10 @@
   .card .dot{color:#ff8c00}
   .btn{margin-top:auto;border:none;cursor:pointer;width:100%;font-family:inherit;display:block;text-align:center;background:#111;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:14px 10px;border-radius:999px;transition:.15s}
   .btn:hover{background:#ff5a00}
+  .actions{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+  .actions .btn{margin-top:0}
+  .btn.secondary{background:#fff;color:#111;border:1.5px solid #e3e4e7}
+  .btn.secondary:hover{border-color:#ff5a00;color:#ff5a00;background:#fff}
   .empty{display:none;text-align:center;color:#9a9ea6;padding:44px 0;font-size:16px}
   footer{margin-top:54px;border-top:1px solid #e6e7ea;padding:26px 0 40px}
   footer .label{font-size:13px;letter-spacing:4px;color:#9a9ea6;font-weight:600}
@@ -101,6 +105,8 @@
    button   : button par likha text
    link     : PDF ka path (guides/...) ya reel ka link
    download : true ho to PDF seedha download hoga
+   reel     : (optional) usi resource ki reel ka Instagram link —
+              ho to download button ke saath "Watch Reel" button bhi dikhega
    ============================================================ */
 const RESOURCES = [
   {
@@ -110,7 +116,8 @@ const RESOURCES = [
     label: "Free PDF",
     button: "Guide Download Karo ↗",
     link: "muse-guide.pdf",
-    download: true
+    download: true,
+    reel: "https://www.instagram.com/reel/DhUzTGWKJJ1/"
   },
   {
     title: "ISRO vs NASA — Kaun Jeeta?",
@@ -158,9 +165,12 @@ function render() {
         <span class="cat">${r.category}</span>
         <h3>${r.title}</h3>
         <p class="meta"><b>${r.label}</b> <span class="dot">●</span> Fact Shots</p>
-        ${r.download
-          ? `<button class="btn" type="button" onclick="downloadGuide('${r.link}')">${r.button}</button>`
-          : `<a class="btn" href="${r.link}" target="_blank" rel="noopener">${r.button}</a>`}
+        <div class="actions">
+          ${r.download
+            ? `<button class="btn" type="button" onclick="downloadGuide('${r.link}')">${r.button}</button>`
+            : `<a class="btn" href="${r.link}" target="_blank" rel="noopener">${r.button}</a>`}
+          ${r.reel ? `<a class="btn secondary" href="${r.reel}" target="_blank" rel="noopener">▶ Watch Reel</a>` : ""}
+        </div>
       </div>
     </article>`).join("");
 }
